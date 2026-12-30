@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Portfolio of Nigil M A — B.E. Electronics and Communication Engineering student at KPRIET, focused on embedded systems, automotive electronics, ECU development, ADAS and IoT.">
+<link rel="icon" href="data:,">
+<title>Nigil M A — Embedded &amp; Automotive Electronics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#090d10;
+    --bg-2:#0d1318;
+    --panel:#10181f;
+    --panel-2:#131e27;
+    --line:#22313d;
+    --line-soft:#1a2833;
+    --text:#eef3f6;
+    --muted:#9db0bd;
+    --faint:#6d8494;
+    --amber:#f5a524;
+    --amber-soft:rgba(245,165,36,.12);
+    --teal:#2dd4bf;
+    --teal-soft:rgba(45,212,191,.10);
+    --red:#fb7185;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:#14100a}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(9,13,16,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;padding:6px 0}
+  .brand-mark{
+    width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;
+    border:1.5px solid var(--amber);border-radius:9px;color:var(--amber);
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;letter-spacing:.02em;
+    position:relative;
+  }
+  .brand b{font-size:16px;letter-spacing:.06em;display:block;line-height:1.15;color:var(--text)}
+  .brand span{font-size:11.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+  nav.links{display:flex;gap:4px}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;
+    padding:10px 13px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--text);background:var(--panel)}
+  .nav-cta{
+    text-decoration:none;background:var(--amber);color:#171106;font-weight:700;font-size:14.5px;
+    padding:10px 18px;border-radius:10px;min-height:42px;display:inline-flex;align-items:center;white-space:nowrap;
+  }
+  .nav-cta:hover{background:#ffb63e}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(var(--line-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.35;
+    mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 78%);
+  }
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 22px 64px}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);
+    background:var(--bg-2);border-radius:999px;padding:7px 15px 7px 12px;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.04em;
+  }
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft);flex:0 0 8px}
+  h1{
+    margin:24px 0 6px;font-size:clamp(52px,7.5vw,88px);line-height:.98;font-weight:850;
+    letter-spacing:-.015em;font-stretch:112%;text-transform:uppercase;
+  }
+  h1 .amber{color:var(--amber)}
+  .role{font-size:clamp(19px,2.6vw,25px);font-weight:600;line-height:1.35;margin:10px 0 0;max-width:30ch}
+  .role em{font-style:normal;color:var(--teal)}
+  .lede{color:var(--muted);max-width:56ch;margin:18px 0 0;font-size:17.5px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    text-decoration:none;font-weight:700;font-size:15.5px;padding:13px 24px;border-radius:12px;
+    min-height:50px;display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--amber);color:#171106}
+  .btn-primary:hover{background:#ffb63e}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(16,24,31,.6)}
+  .btn-ghost:hover{border-color:var(--faint)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--faint);font-size:13.5px;font-family:"IBM Plex Mono",monospace}
+  .hero-meta span::before{content:"▸ ";color:var(--amber)}
+
+  /* schematic panel */
+  .schematic{
+    background:linear-gradient(165deg,var(--panel-2),var(--bg-2) 70%);
+    border:1px solid var(--line);border-radius:22px;padding:20px 20px 14px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.75);
+  }
+  .schematic-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 4px 14px;border-bottom:1px dashed var(--line)}
+  .schematic-head .mono{font-size:11.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .schematic-head .live{color:var(--teal);display:inline-flex;gap:7px;align-items:center}
+  .schematic-head .live i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+  .schematic svg{width:100%;height:auto;display:block}
+  .schematic-foot{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 6px;border-top:1px dashed var(--line)}
+  .schematic-foot span{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);
+    border:1px solid var(--line-soft);border-radius:6px;padding:4px 9px;background:rgba(9,13,16,.5);
+  }
+  .trace{stroke:var(--faint);stroke-width:1.6;fill:none;opacity:.75}
+  .trace-hot{stroke:var(--amber);stroke-width:2;fill:none;stroke-dasharray:7 9;animation:dash 1.6s linear infinite}
+  .trace-teal{stroke:var(--teal);stroke-width:2;fill:none;stroke-dasharray:7 9;animation:dash 2.1s linear infinite reverse}
+  @keyframes dash{to{stroke-dashoffset:-32}}
+  .node-box{fill:#0d151c;stroke:var(--line);stroke-width:1.4}
+  .node-label{fill:var(--text);font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.06em}
+  .node-sub{fill:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em}
+  .chip-body{fill:#131e27;stroke:var(--amber);stroke-width:1.8}
+  .chip-label{fill:var(--amber);font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.1em}
+  .pin{stroke:var(--amber);stroke-width:1.6;opacity:.8}
+  .via{fill:var(--bg);stroke:var(--teal);stroke-width:1.6}
+
+  /* ---------- stats strip ---------- */
+  .stats{border-bottom:1px solid var(--line-soft);background:var(--bg-2)}
+  .stats-in{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:26px 24px;border-left:1px solid var(--line-soft)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-size:32px;font-weight:800;line-height:1.1;font-stretch:110%}
+  .stat b i{font-style:normal;color:var(--amber)}
+  .stat span{color:var(--faint);font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- sections ---------- */
+  section.block{padding:84px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-no{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:14px;font-weight:600}
+  h2{margin:0;font-size:clamp(30px,4.4vw,44px);font-weight:820;letter-spacing:-.01em;font-stretch:110%;line-height:1.1}
+  .sec-sub{color:var(--muted);max-width:68ch;margin:0 0 38px}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+  .card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:30px}
+  .card h3{margin:0 0 12px;font-size:19px;font-weight:720}
+  .card p{color:var(--muted);margin:0 0 14px}
+  .card p:last-child{margin-bottom:0}
+  .card p strong{color:var(--text)}
+  .objective{border-color:rgba(245,165,36,.35);background:linear-gradient(160deg,var(--amber-soft),var(--panel) 55%)}
+  .objective .tag{color:var(--amber)}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:12px;font-weight:600}
+  .interests{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .interests span{
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:560;
+    background:var(--bg-2);color:var(--muted);
+  }
+  .interests span:hover{color:var(--amber);border-color:rgba(245,165,36,.5)}
+
+  /* skills */
+  .skills{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .skill-row{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:24px 28px;border-top:1px solid var(--line-soft);align-items:start}
+  .skill-row:first-child{border-top:0}
+  .skill-row h3{margin:2px 0 0;font-size:16px;font-weight:700;display:flex;gap:11px;align-items:center}
+  .skill-row h3 svg{flex:0 0 20px;color:var(--amber)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--text);
+    background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:7px 13px;
+  }
+  .chip small{color:var(--teal);font-size:11px;margin-left:5px}
+
+  /* projects */
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+  .filter-btn{
+    background:var(--bg-2);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:9px 20px;font-size:14.5px;font-weight:600;min-height:42px;
+  }
+  .filter-btn:hover{color:var(--text)}
+  .filter-btn[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#171106}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .project{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:28px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;
+  }
+  .project:hover{border-color:rgba(245,165,36,.45);transform:translateY(-3px)}
+  .project[hidden]{display:none}
+  .project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .project-no{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:13px}
+  .badge{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;border:1px solid;
+  }
+  .badge-built{color:var(--teal);border-color:rgba(45,212,191,.45);background:var(--teal-soft)}
+  .badge-concept{color:var(--amber);border-color:rgba(245,165,36,.45);background:var(--amber-soft)}
+  .badge-study{color:#93c5fd;border-color:rgba(147,197,253,.4);background:rgba(147,197,253,.08)}
+  .badge-featured{color:#171106;background:var(--amber);border-color:var(--amber)}
+  .project.featured{border-color:rgba(245,165,36,.5);background:linear-gradient(165deg,rgba(245,165,36,.10),var(--panel) 55%)}
+  .project.featured h3{font-size:24px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);margin-bottom:4px}
+  .metrics div{padding:14px 10px 12px;border-left:1px solid var(--line-soft)}
+  .metrics div:first-child{border-left:0;padding-left:0}
+  .metrics b{display:block;font-size:19px;font-weight:800;color:var(--amber);line-height:1.2;font-stretch:108%}
+  .metrics span{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);line-height:1.4;margin-top:3px}
+  .project h3{margin:0 0 4px;font-size:21px;font-weight:750;line-height:1.3}
+  .project .subtitle{color:var(--faint);font-size:14.5px;margin:0 0 14px}
+  .project p.desc{color:var(--muted);margin:0 0 20px;font-size:15.5px}
+  .project-link{
+    margin-top:18px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--amber);
+    display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 0;align-self:flex-start;
+  }
+  .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .project .tech{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:18px;border-top:1px dashed var(--line)}
+  .project .tech span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);background:var(--bg-2);border:1px solid var(--line-soft);border-radius:6px;padding:4px 10px}
+  .empty-note{display:none;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);padding:34px;text-align:center}
+  .empty-note.show{display:block}
+
+  /* certifications */
+  .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cert{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+  .cert:hover{border-color:rgba(45,212,191,.4)}
+  .cert-icon{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+    background:var(--teal-soft);color:var(--teal);border:1px solid rgba(45,212,191,.3);
+  }
+  .cert h3{margin:0 0 6px;font-size:18.5px;font-weight:730;line-height:1.35}
+  .cert .issuer{color:var(--muted);font-size:14.5px;margin:0}
+  .cert .when{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:12.5px;margin:10px 0 22px;letter-spacing:.06em}
+  .cert a.verify{
+    margin-top:auto;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--teal);
+    display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 0;
+  }
+  .cert a.verify:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* education */
+  .edu{
+    display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:32px;
+  }
+  .edu-icon{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(245,165,36,.35)}
+  .edu h3{margin:0 0 4px;font-size:22px;font-weight:760;line-height:1.3}
+  .edu p{margin:0;color:var(--muted)}
+  .edu .years{text-align:right;font-family:"IBM Plex Mono",monospace}
+  .edu .years b{display:block;font-size:22px;color:var(--amber)}
+  .edu .years span{color:var(--faint);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* contact */
+  .contact{padding-bottom:90px}
+  .contact-panel{
+    border:1px solid rgba(245,165,36,.35);border-radius:24px;padding:48px;
+    background:linear-gradient(155deg,var(--amber-soft),var(--panel) 52%);
+  }
+  .contact-panel h2{max-width:18ch}
+  .contact-panel>p{color:var(--muted);max-width:62ch;margin:16px 0 34px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .contact-card{background:rgba(9,13,16,.55);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .contact-card .tag{margin-bottom:8px}
+  .contact-card b{display:block;font-size:17px;margin-bottom:4px}
+  .contact-card p{margin:0;color:var(--faint);font-size:14px}
+  .contact-card .placeholder{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:13.5px;word-break:break-all}
+  .contact-card a.email,.contact-card a.profile{
+    font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:14.5px;word-break:break-all;
+    text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 0;font-weight:600;
+  }
+  .contact-card a.email:hover,.contact-card a.profile:hover{text-decoration:underline;text-underline-offset:4px}
+  .contact-card a.profile{display:flex}
+
+  footer{border-top:1px solid var(--line-soft);background:var(--bg-2)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between;padding:28px 22px;color:var(--faint);font-size:14px}
+  .foot-in .mono{font-size:12.5px;letter-spacing:.05em}
+  .to-top{color:var(--muted);text-decoration:none;font-weight:600;min-height:40px;display:inline-flex;align-items:center;padding:6px 4px}
+  .to-top:hover{color:var(--amber)}
+
+  /* Sections render visible by default; no scroll-gated hiding. */
+  .reveal{opacity:1}
+
+  @media (max-width:960px){
+    .hero-in{grid-template-columns:1fr;gap:40px;padding-top:52px}
+    .about-grid{grid-template-columns:1fr}
+    .certs{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .stats-in{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:22px 18px}
+    .stat:nth-child(odd){border-left:0;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  }
+  @media (max-width:760px){
+    nav.links{display:none}
+    .projects{grid-template-columns:1fr}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .metrics div:nth-child(odd){border-left:0;padding-left:0}
+    .metrics div:nth-child(n+3){border-top:1px solid var(--line-soft)}
+    .skill-row{grid-template-columns:1fr;gap:14px;padding:22px}
+    .edu{grid-template-columns:1fr;gap:18px;padding:26px}
+    .edu .years{text-align:left}
+    .contact-panel{padding:32px 24px}
+    section.block{padding-top:60px}
+    .brand .brand-sub{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace-hot,.trace-teal{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .project{transition:none}
+    .project:hover{transform:none}
+  }
+  @media print{
+    header.nav,.filters,.hero-actions{display:none}
+    body{background:#fff;color:#111}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Nigil M A — back to top">
+      <span class="brand-mark" aria-hidden="true">NM</span>
+      <span><b>NIGIL M A</b><span class="brand-sub">Embedded · Automotive</span></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="status"><i aria-hidden="true"></i>ECE STUDENT · KPRIET · CLASS OF 2030</span>
+        <h1>Nigil<br>M <span class="amber">A</span></h1>
+        <p class="role">Building toward <em>automotive electronics</em> &amp; embedded systems.</p>
+        <p class="lede">Electronics and Communication Engineering student at KPR Institute of Engineering and Technology, interested in embedded systems, ECU development, ADAS and IoT — and passionate about practical engineering solutions built with microcontrollers, sensors and embedded programming.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#certifications">Certifications</a>
+        </div>
+        <div class="hero-meta">
+          <span>Tamil Nadu, India</span>
+          <span>B.E. ECE · 2026–2030</span>
+          <span>CAN Bus · OBD · ECU</span>
+        </div>
+      </div>
+
+      <div class="schematic" role="img" aria-label="Schematic diagram of an ECU connected over CAN bus to sensors, OBD diagnostics, ADAS, ESP32 and Arduino nodes">
+        <div class="schematic-head">
+          <span class="mono">Fig. 01 — Focus areas</span>
+          <span class="mono live"><i aria-hidden="true"></i>CAN BUS</span>
+        </div>
+        <svg viewBox="0 0 520 380" aria-hidden="true" focusable="false">
+          <!-- traces -->
+          <path class="trace" d="M130 78 H196 V150"/>
+          <path class="trace" d="M390 78 H324 V150"/>
+          <path class="trace" d="M130 302 H196 V232"/>
+          <path class="trace" d="M390 302 H324 V232"/>
+          <path class="trace-hot" d="M196 190 H88"/>
+          <path class="trace-teal" d="M324 190 H432"/>
+          <path class="trace-hot" d="M240 150 V96"/>
+          <path class="trace-teal" d="M282 232 V286"/>
+          <!-- vias -->
+          <circle class="via" cx="88" cy="190" r="4.5"/>
+          <circle class="via" cx="432" cy="190" r="4.5"/>
+          <circle class="via" cx="240" cy="96" r="4.5"/>
+          <circle class="via" cx="282" cy="286" r="4.5"/>
+          <!-- corner nodes -->
+          <g>
+            <rect class="node-box" x="28" y="52" width="102" height="52" rx="9"/>
+            <text class="node-label" x="79" y="76" text-anchor="middle">SENSORS</text>
+            <text class="node-sub" x="79" y="93" text-anchor="middle">INTERFACING</text>
+          </g>
+          <g>
+            <rect class="node-box" x="390" y="52" width="102" height="52" rx="9"/>
+            <text class="node-label" x="441" y="76" text-anchor="middle">ADAS</text>
+            <text class="node-sub" x="441" y="93" text-anchor="middle">DRIVER ASSIST</text>
+          </g>
+          <g>
+            <rect class="node-box" x="28" y="276" width="102" height="52" rx="9"/>
+            <text class="node-label" x="79" y="300" text-anchor="middle">ESP32</text>
+            <text class="node-sub" x="79" y="317" text-anchor="middle">IoT NODE</text>
+          </g>
+          <g>
+            <rect class="node-box" x="390" y="276" width="102" height="52" rx="9"/>
+            <text class="node-label" x="441" y="300" text-anchor="middle">ARDUINO</text>
+            <text class="node-sub" x="441" y="317" text-anchor="middle">UNO</text>
+          </g>
+          <!-- side labels -->
+          <text class="node-sub" x="88" y="176" text-anchor="middle">OBD</text>
+          <text class="node-sub" x="88" y="216" text-anchor="middle">DIAGNOSTICS</text>
+          <text class="node-sub" x="432" y="176" text-anchor="middle">CAN_H</text>
+          <text class="node-sub" x="432" y="216" text-anchor="middle">CAN_L</text>
+          <!-- chip pins -->
+          <g class="pin">
+            <path d="M214 150v-14M240 150v-14M266 150v-14M292 150v-14M308 150v-14"/>
+            <path d="M214 232v14M240 232v14M266 232v14M292 232v14M308 232v14"/>
+            <path d="M196 166h-14M196 190h-14M196 214h-14"/>
+            <path d="M324 166h14M324 190h14M324 214h14"/>
+          </g>
+          <!-- central chip -->
+          <rect class="chip-body" x="196" y="150" width="128" height="82" rx="10"/>
+          <circle cx="212" cy="166" r="4" fill="none" stroke="#f5a524" stroke-width="1.5"/>
+          <text class="chip-label" x="260" y="190" text-anchor="middle" font-size="21">ECU</text>
+          <text class="node-sub" x="260" y="210" text-anchor="middle">EMBEDDED CORE</text>
+          <text class="node-sub" x="260" y="46" text-anchor="middle">VEHICLE NETWORK</text>
+          <text class="node-sub" x="260" y="352" text-anchor="middle">MICROCONTROLLERS · SENSORS · EMBEDDED C/C++</text>
+        </svg>
+        <div class="schematic-foot">
+          <span>Embedded Systems</span><span>ECU Development</span><span>ADAS</span><span>IoT</span><span>Vehicle Diagnostics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap stats-in">
+      <div class="stat"><b>2026<i>–</i>30</b><span>B.E. ECE at KPRIET</span></div>
+      <div class="stat"><b>8</b><span>Projects &amp; explorations</span></div>
+      <div class="stat"><b>3</b><span>Certifications earned</span></div>
+      <div class="stat"><b>7</b><span>Areas of interest</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="block" id="about">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-no">01</span><h2>About</h2></div>
+      <p class="sec-sub">An ECE student who learns by building — from Arduino prototypes to studying how a car's ECUs talk to each other over the CAN bus.</p>
+      <div class="about-grid">
+        <div class="card">
+          <span class="tag">Who I am</span>
+          <h3>Electronics, vehicles, and the code between them</h3>
+          <p>I'm <strong>Nigil M A</strong>, pursuing a <strong>B.E. in Electronics and Communication Engineering</strong> at <strong>KPR Institute of Engineering and Technology (KPRIET)</strong>, Tamil Nadu. My interests sit where electronics meets the automobile: <strong>embedded systems, automotive electronics, ECU development, ADAS and IoT</strong>.</p>
+          <p>I enjoy developing practical engineering solutions using <strong>microcontrollers, sensors and embedded programming</strong> — starting with Arduino and ESP32 builds, and working toward understanding vehicle networks, diagnostics and driver-assistance systems from the inside.</p>
+        </div>
+        <div class="card objective">
+          <span class="tag">Career objective</span>
+          <h3>Where I'm headed</h3>
+          <p>To build a career in <strong>automotive electronics and embedded systems</strong> — developing practical engineering solutions, gaining industry experience, and contributing to <strong>ECU technology, vehicle diagnostics and ADAS</strong>.</p>
+        </div>
+      </div>
+      <div class="interests" aria-label="Areas of interest">
+        <span>Automotive Electronics</span>
+        <span>Embedded Systems</span>
+        <span>ECU Development</span>
+        <span>ADAS</span>
+        <span>Vehicle Diagnostics</span>
+        <span>IoT</span>
+        <span>VLSI Design</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="block" id="skills">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-no">02</span><h2>Skills</h2></div>
+      <p class="sec-sub">The toolkit so far — programming, microcontrollers, and the automotive fundamentals I'm building on.</p>
+      <div class="skills">
+        <div class="skill-row">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>Programming</h3>
+          <div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python<small>learning</small></span></div>
+        </div>
+        <div class="skill-row">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>Microcontrollers</h3>
+          <div class="chips"><span class="chip">Arduino UNO</span><span class="chip">ESP32</span></div>
+        </div>
+        <div class="skill-row">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.6"/></svg>Embedded</h3>
+          <div class="chips"><span class="chip">Sensor interfacing</span><span class="chip">Microcontroller programming</span></div>
+        </div>
+        <div class="skill-row">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.6 9.8A2 2 0 0 1 8.5 8.3h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg>Automotive</h3>
+          <div class="chips"><span class="chip">CAN Bus fundamentals</span><span class="chip">OBD diagnostics</span><span class="chip">ECU concepts</span></div>
+        </div>
+        <div class="skill-row">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Software &amp; Tools</h3>
+          <div class="chips"><span class="chip">Arduino IDE</span><span class="chip">VS Code</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-no">03</span><h2>Projects</h2></div>
+      <p class="sec-sub">Featured builds first, then hands-on projects, design concepts and guided explorations — labelled honestly by where each one stands.</p>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="featured" aria-pressed="false">Featured</button>
+        <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware builds</button>
+        <button class="filter-btn" type="button" data-filter="automotive" aria-pressed="false">Automotive</button>
+        <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Software</button>
+        <button class="filter-btn" type="button" data-filter="concept" aria-pressed="false">Concepts &amp; planned</button>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <article class="project featured" data-cat="featured hardware automotive">
+          <div class="project-top"><span class="project-no">P.01</span><span class="badge badge-featured">Featured · CAP Project</span></div>
+          <h3>Drowsiness Detection Smart Helmet</h3>
+          <p class="subtitle">KPRIET CAP project · rider safety system</p>
+          <p class="desc">An ESP32 helmet with a TCRT5000 IR eye-blink sensor that flags eyelid closure over 2.0&nbsp;s while ignoring normal blinks under 400&nbsp;ms. Dual coin vibration motors and a buzzer alert the rider within 250&nbsp;ms, and a 433&nbsp;MHz RF link to the vehicle unit drives a relay ignition interlock that enforces helmet use.</p>
+          <div class="metrics" aria-label="Smart helmet benchmarks">
+            <div><b>92%</b><span>Detection accuracy</span></div>
+            <div><b>250&nbsp;ms</b><span>Alert latency</span></div>
+            <div><b>14&nbsp;h</b><span>Battery life</span></div>
+            <div><b>~$45</b><span>Bill of materials</span></div>
+          </div>
+          <a class="project-link" href="https://github.com/NIGIL5357/nigil-ece-projects/tree/main/smart-helmet" target="_blank" rel="noopener">View on GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <div class="tech"><span>ESP32</span><span>TCRT5000 IR</span><span>433&nbsp;MHz RF</span><span>Embedded C++</span></div>
+        </article>
+
+        <article class="project featured" data-cat="featured software">
+          <div class="project-top"><span class="project-no">P.02</span><span class="badge badge-featured">Featured · Team Project</span></div>
+          <h3>Arithmetic Challenge Game</h3>
+          <p class="subtitle">C Programming mini-project · Team TTitans</p>
+          <p class="desc">A console game in C with 3 difficulty levels, 5 operation choices and 10 random questions per round — with instant feedback, a revision list for missed questions, session scoring and input validation throughout.</p>
+          <div class="metrics" aria-label="Arithmetic game results">
+            <div><b>21/21</b><span>Test cases passed</span></div>
+            <div><b>0</b><span>GCC warnings</span></div>
+            <div><b>362</b><span>Lines of C</span></div>
+            <div><b>13</b><span>Functions</span></div>
+          </div>
+          <a class="project-link" href="https://github.com/NIGIL5357/nigil-ece-projects/tree/main/arithmetic-challenge-game" target="_blank" rel="noopener">View on GitHub
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <div class="tech"><span>C (C99)</span><span>GCC</span></div>
+        </article>
+        <article class="project" data-cat="hardware">
+          <div class="project-top"><span class="project-no">P.03</span><span class="badge badge-built">Project</span></div>
+          <h3>Smart Dustbin</h3>
+          <p class="subtitle">Automated Waste Management System</p>
+          <p class="desc">An Arduino-based smart dustbin with ultrasonic object detection and a servo-driven automatic lid, with waste-level monitoring explored as part of the design.</p>
+          <div class="tech"><span>Arduino UNO</span><span>C++</span><span>HC-SR04</span><span>Servo Motor</span></div>
+        </article>
+
+        <article class="project" data-cat="hardware concept">
+          <div class="project-top"><span class="project-no">P.04</span><span class="badge badge-concept">Concept</span></div>
+          <h3>SH30</h3>
+          <p class="subtitle">Smart Inverter Battery Health &amp; Backup-Time Predictor</p>
+          <p class="desc">A battery-monitoring concept for home inverters, with planned voltage, current and temperature measurement feeding battery-health assessment and backup-time prediction.</p>
+          <div class="tech"><span>ESP32</span><span>INA219</span><span>DS18B20</span><span>OLED Display</span></div>
+        </article>
+
+        <article class="project" data-cat="hardware concept">
+          <div class="project-top"><span class="project-no">P.05</span><span class="badge badge-concept">Concept</span></div>
+          <h3>Smart Automated Irrigation System</h3>
+          <p class="subtitle">IoT-based irrigation with per-tree monitoring</p>
+          <p class="desc">An IoT irrigation concept with individual tree monitoring, automated watering and water conservation at its core.</p>
+          <div class="tech"><span>ESP32</span><span>Arduino</span><span>Sensors</span><span>C++</span></div>
+        </article>
+
+        <article class="project" data-cat="automotive">
+          <div class="project-top"><span class="project-no">P.06</span><span class="badge badge-study">Study</span></div>
+          <h3>Automotive CAN Bus &amp; Vehicle Data Logger</h3>
+          <p class="subtitle">Vehicle communication and data acquisition</p>
+          <p class="desc">Studied automotive communication protocols, vehicle-parameter monitoring and data acquisition, and how diagnostics work on a modern vehicle network.</p>
+          <div class="tech"><span>CAN Bus</span><span>Embedded Systems</span><span>Automotive Diagnostics</span></div>
+        </article>
+
+        <article class="project" data-cat="automotive concept">
+          <div class="project-top"><span class="project-no">P.07</span><span class="badge badge-study">Exploration</span></div>
+          <h3>ADAS</h3>
+          <p class="subtitle">Advanced Driver Assistance Systems</p>
+          <p class="desc">Explored automotive safety and driver-assistance systems — how sensors are integrated and how vehicles monitor their surroundings.</p>
+          <div class="tech"><span>Sensor Integration</span><span>Vehicle Monitoring</span><span>Automotive Safety</span></div>
+        </article>
+
+        <article class="project" data-cat="automotive concept">
+          <div class="project-top"><span class="project-no">P.08</span><span class="badge badge-concept">Planned</span></div>
+          <h3>ECU &amp; Automotive Embedded Systems</h3>
+          <p class="subtitle">Planned automotive embedded project</p>
+          <p class="desc">A planned project on ECU architecture, diagnostics and in-vehicle communication — with the Skoda Laura 1.8 TSI as a potential development platform.</p>
+          <div class="tech"><span>ECU Architecture</span><span>Diagnostics</span><span>Vehicle Communication</span></div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">No projects in this category yet.</p>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="block" id="certifications">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-no">04</span><h2>Certifications</h2></div>
+      <p class="sec-sub">Verified credentials — each one links to its official record.</p>
+      <div class="certs">
+        <article class="cert">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          </div>
+          <h3>Google Analytics Certification</h3>
+          <p class="issuer">Google Skillshop</p>
+          <p class="when">DEC 2026</p>
+          <a class="verify" href="https://skillshop.credential.net/3f9b458b-3898-41d1-9835-1be2d7925ac4" target="_blank" rel="noopener">Verify credential
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+        <article class="cert">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>Google Ads Search Certification</h3>
+          <p class="issuer">Google Skillshop</p>
+          <p class="when">DEC 2026</p>
+          <a class="verify" href="https://skillshop.credential.net/ed7281b3-d0ce-4efc-99ae-cc5d9fc680e0" target="_blank" rel="noopener">Verify credential
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+        <article class="cert">
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+          </div>
+          <h3>IGNITRRON ’26 Certificate</h3>
+          <p class="issuer">KPR Institute of Engineering and Technology · via TruScholar</p>
+          <p class="when">SEP 2026</p>
+          <a class="verify" href="https://wallet.truscholar.io/credentials" target="_blank" rel="noopener">View credential wallet
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="block" id="education">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-no">05</span><h2>Education</h2></div>
+      <p class="sec-sub">Currently studying electronics and communication engineering in Tamil Nadu.</p>
+      <div class="edu">
+        <div class="edu-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9l10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+        </div>
+        <div>
+          <h3>B.E. Electronics and Communication Engineering</h3>
+          <p>KPR Institute of Engineering and Technology (KPRIET) · Tamil Nadu, India</p>
+        </div>
+        <div class="years"><b>2026–2030</b><span>Undergraduate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block contact" id="contact">
+    <div class="wrap reveal">
+      <div class="contact-panel">
+        <span class="tag">06 · Contact</span>
+        <h2>Let's talk embedded &amp; automotive.</h2>
+        <p>Interested in internships, project collaborations and learning opportunities in automotive electronics, embedded systems, ECU development and ADAS.</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="tag">Email</span>
+            <b>College email</b>
+            <a class="email" href="mailto:26ec196@kpriet.ac.in">26ec196@kpriet.ac.in</a>
+            <p>Best way to reach me for internships and collaborations.</p>
+          </div>
+          <div class="contact-card">
+            <span class="tag">LinkedIn</span>
+            <b>Professional profile</b>
+            <p class="placeholder">Link to be added</p>
+            <p>Your LinkedIn profile URL will go here.</p>
+          </div>
+          <div class="contact-card">
+            <span class="tag">GitHub</span>
+            <b>Code &amp; projects</b>
+            <a class="profile" href="https://github.com/NIGIL5357" target="_blank" rel="noopener">github.com/NIGIL5357
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="profile" href="https://github.com/NIGIL5357/nigil-ece-projects" target="_blank" rel="noopener">github.com/NIGIL5357/nigil-ece-projects
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <p>Profile and project repository — Smart Helmet and Arithmetic Challenge Game.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><strong style="color:var(--muted)">Nigil M A</strong> · B.E. ECE, KPRIET</span>
+    <span class="mono">EMBEDDED · AUTOMOTIVE · ECU · ADAS · IoT</span>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Project filter */
+  var buttons = document.querySelectorAll(".filter-btn");
+  var projects = document.querySelectorAll(".project");
+  var emptyNote = document.getElementById("emptyNote");
+
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var filter = btn.getAttribute("data-filter");
+      buttons.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var visible = 0;
+      projects.forEach(function(card){
+        var cats = (card.getAttribute("data-cat") || "").split(" ");
+        var show = filter === "all" || cats.indexOf(filter) !== -1;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      emptyNote.classList.toggle("show", visible === 0);
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
